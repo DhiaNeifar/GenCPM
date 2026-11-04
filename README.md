@@ -28,12 +28,13 @@ A GPU is used for the temporal models and PILD when available; everything else r
 ## Data
 
 The AdverCPM release on Hugging Face ([DhiaNeifar/AdverCPM](https://huggingface.co/datasets/DhiaNeifar/AdverCPM))
-holds the perception frames (per-frame detections of every connected vehicle, with PointPillars and SECOND). Download it and tell GenCPM where it is:
+holds the perception frames (per-frame detections of every connected vehicle, with PointPillars and SECOND on CARLA and
+PointPillars on CooperScene), the trained models, and the raw CARLA sensor data. Download it and tell GenCPM where it is:
 
 ```bash
 python -m gencpm download --to /path/to/AdverCPM       # about 2 GB; --parts frames/pointpillars for the minimum
 cp configs/paths.example.yaml configs/paths.yaml       # configs/paths.yaml is git-ignored
-# edit configs/paths.yaml: carla_frames, carla_frames_second, work
+# edit configs/paths.yaml: carla_frames, carla_frames_second, cooperscene_frames, work
 python -m gencpm paths                                 # shows what was configured
 ```
 

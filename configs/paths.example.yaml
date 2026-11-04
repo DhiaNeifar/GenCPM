@@ -8,9 +8,9 @@ carla_frames: /path/to/AdverCPM/frames/pointpillars
 # Optional: the same frames with SECOND detections (Table 9). Leave empty to skip.
 carla_frames_second:            # e.g. /path/to/AdverCPM/frames/second
 
-# Optional: CooperScene frames in the same layout (Table 10), produced with
+# Optional: CooperScene frames in the same layout (Table 10), released in the download (CC BY-NC-SA 4.0) or produced with
 #   python -m gencpm infer ... && python -m gencpm cooperscene-layout ...   (see docs/cooperscene.md)
-cooperscene_frames:
+cooperscene_frames:             # e.g. /path/to/AdverCPM/frames/cooperscene
 
 # Where caches, generated CPMs, trained defenses, and results are written.
 # The full CARLA reproduction needs about 30 GB.

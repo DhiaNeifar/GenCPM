@@ -4,6 +4,15 @@ GenCPM runs on any dataset once its frames are in the layout of [data_format.md]
 (three connected vehicles and one roadside unit, 10 Hz), the frames are produced in two steps, then the experiment is
 the same as for CARLA.
 
+The frames of the paper are released, so steps 1 and 2 are optional:
+
+```bash
+python -m gencpm download --to /path/to/AdverCPM --parts frames/cooperscene models
+```
+
+then go to step 3 with `cooperscene_frames: /path/to/AdverCPM/frames/cooperscene`. These frames are derived from
+CooperScene and released under its license, CC BY-NC-SA 4.0 (see `frames/cooperscene/LICENSE.md`).
+
 ## 1. Detections
 
 The released CARLA frames already contain detections; CooperScene provides LiDAR only, so a detector has to run first.

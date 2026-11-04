@@ -5,7 +5,8 @@
 
 Each episode is stored as one archive (frames/<detector>/Town*/<episode>.tar.gz) and unpacked to
 frames/<detector>/Town*/<episode>/<vehicle>/<frame>_preds.yaml and _score.npy. Then set in configs/paths.yaml:
-carla_frames: <to>/frames/pointpillars, carla_frames_second: <to>/frames/second.
+carla_frames: <to>/frames/pointpillars, carla_frames_second: <to>/frames/second,
+cooperscene_frames: <to>/frames/cooperscene. The CooperScene folders are CC BY-NC-SA 4.0 (see their LICENSE.md).
 """
 
 import argparse
@@ -15,6 +16,7 @@ from pathlib import Path
 REPO_ID = "DhiaNeifar/AdverCPM"
 PARTS = {"frames/pointpillars": "PointPillars detections (Tables 6, 8, Figs. 5-8)",
          "frames/second": "SECOND detections (Table 9)",
+         "frames/cooperscene": "PointPillars detections on the real CooperScene data (Table 10; CC BY-NC-SA 4.0)",
          "models": "trained temporal models and the PointPillars detector trained on CooperScene",
          "raw": "raw CARLA sensor data: RGB cameras, LiDAR, poses, ground truth (~1.1 TB; not needed to reproduce)"}
 
@@ -39,7 +41,7 @@ def main(argv=None):
     ap = argparse.ArgumentParser(prog="gencpm download", description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--to", required=True, help="local folder of the release")
-    ap.add_argument("--parts", nargs="+", choices=list(PARTS), default=["frames/pointpillars", "frames/second", "models"])
+    ap.add_argument("--parts", nargs="+", choices=list(PARTS), default=["frames/pointpillars", "frames/second", "frames/cooperscene", "models"])
     ap.add_argument("--keep-archives", action="store_true", help="keep the .tar.gz files after unpacking")
     a = ap.parse_args(argv)
     from huggingface_hub import snapshot_download
@@ -49,4 +51,4 @@ def main(argv=None):
     snapshot_download(REPO_ID, repo_type="dataset", local_dir=root, allow_patterns=[f"{p}/**" for p in a.parts] + ["README.md"])
     unpack(root, a.keep_archives)
     print(f"done. In configs/paths.yaml set:\n  carla_frames: {root / 'frames/pointpillars'}\n"
-          f"  carla_frames_second: {root / 'frames/second'}")
+          f"  carla_frames_second: {root / 'frames/second'}\n  cooperscene_frames: {root / 'frames/cooperscene'}")
