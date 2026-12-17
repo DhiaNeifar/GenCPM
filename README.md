@@ -1,6 +1,17 @@
 # GenCPM
 
-Code of **AdverCPM**, a benchmark of benign and adversarial Cooperative Perception Messages (CPMs) for connected
+[![Paper](https://img.shields.io/badge/IEEE%20OJVT-10.1109%2FOJVT.2026.3754325-00629B)](https://doi.org/10.1109/OJVT.2026.3754325)
+[![Dataset](https://img.shields.io/badge/%F0%9F%A4%97%20Dataset-AdverCPM-yellow)](https://huggingface.co/datasets/DhiaNeifar/AdverCPM)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+
+Official code of the paper
+
+> **AdverCPM: A Cooperative Perception Messages Adversarial Dataset in Connected Autonomous Vehicle Systems**<br>
+> Dhia Neifar, Mohamed Hadded, Hakim Ghazzai, Jean-Philippe Monteuuis<br>
+> *IEEE Open Journal of Vehicular Technology*, vol. 8, pp. 48–63, 2027.
+> [[IEEE Xplore]](https://ieeexplore.ieee.org/abstract/document/11797610) [[DOI]](https://doi.org/10.1109/OJVT.2026.3754325)
+
+**AdverCPM** is a benchmark of benign and adversarial Cooperative Perception Messages (CPMs) for connected
 vehicles. From per-frame LiDAR detections of each connected vehicle, GenCPM builds the CPMs it would transmit, applies
 insider attacks, trains and runs receiver-side defenses, and measures their effect end to end through late fusion.
 
@@ -90,6 +101,25 @@ tests/         unit tests: attacks, C++ fusion core against a Python reference, 
 docs/          data format, CooperScene
 ```
 
+## Citation
+
+If you use GenCPM or the AdverCPM dataset, please cite:
+
+```bibtex
+@article{neifar2027advercpm,
+  author  = {Neifar, Dhia and Hadded, Mohamed and Ghazzai, Hakim and Monteuuis, Jean-Philippe},
+  title   = {{AdverCPM}: A Cooperative Perception Messages Adversarial Dataset in Connected Autonomous Vehicle Systems},
+  journal = {IEEE Open Journal of Vehicular Technology},
+  year    = {2027},
+  volume  = {8},
+  pages   = {48--63},
+  doi     = {10.1109/OJVT.2026.3754325}
+}
+```
+
+The CooperScene results use data derived from [CooperScene](https://github.com/UCR-CISL/CooperScene); please also cite
+it if you use them (see the [dataset card](https://huggingface.co/datasets/DhiaNeifar/AdverCPM#license)).
+
 ## License
 
-MIT, see [LICENSE](LICENSE).
+MIT, see [LICENSE](LICENSE). The CooperScene-derived files of the dataset are under CC BY-NC-SA 4.0.
